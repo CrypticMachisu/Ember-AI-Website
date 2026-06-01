@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBER / AI Solutions — Nairobi</title>
+<meta name="description" content="Enterprise-grade AI for car dealerships, real estate, travel agencies, and hotels. Built in Nairobi. Deployed intelligently.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #1C1C1E; color: #fff; font-family: 'DM Sans', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+button { cursor: pointer; }
+
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --jet:          #1C1C1E;
+  --navy:         #0F1F3D;
+  --teal:         #0D2B28;
+  --cream:        #F4F1EC;
+  --ember:        #E8571C;
+  --ember-light:  #FF7040;
+  --ember-dark:   #B83F10;
+  --w100:         #FFFFFF;
+  --w70:          rgba(255,255,255,0.70);
+  --w50:          rgba(255,255,255,0.50);
+  --w30:          rgba(255,255,255,0.30);
+  --w10:          rgba(255,255,255,0.10);
+  --w06:          rgba(255,255,255,0.06);
+  --ox:           'Oxanium', sans-serif;
+  --dm:           'DM Sans', sans-serif;
+}
+
+/* ═══════════════════════════════════════════
+   GLOBAL COMPONENTS
+═══════════════════════════════════════════ */
+.eyebrow {
+  font-family: var(--ox); font-weight: 500;
+  font-size: 11px; letter-spacing: .20em;
+  text-transform: uppercase; color: var(--ember-light);
+  display: block; margin-bottom: 16px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 26px; background: var(--ember); color: #fff;
+  font-family: var(--ox); font-weight: 600; font-size: 15px;
+  border-radius: 100px; border: none; text-decoration: none;
+  transition: background 150ms ease; white-space: nowrap; line-height: 1;
+}
+.btn .arr { display: inline-block; transition: transform 150ms ease; }
+.btn:hover { background: var(--ember-light); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn:active { background: var(--ember-dark); }
+.btn:focus-visible { outline: 2px solid var(--ember-light); outline-offset: 3px; }
+.btn.full { width: 100%; justify-content: center; }
+
+/* Focus */
+:focus-visible { outline: 2px solid var(--ember-light); outline-offset: 2px; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Dividers */
+hr.rule { border: none; border-top: 1px solid var(--w10); }
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .rev { opacity: 0; transform: translateY(22px); transition: opacity 540ms ease-out, transform 540ms ease-out; }
+  .rev.in { opacity: 1; transform: none; }
+  .rev.d1 { transition-delay:  80ms; }
+  .rev.d2 { transition-delay: 160ms; }
+  .rev.d3 { transition-delay: 240ms; }
+  .rev.d4 { transition-delay: 320ms; }
+}
+
+/* ═══════════════════════════════════════════
+   FLOAT ANIMATION
+═══════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .floats { animation: floatY 3.5s ease-in-out infinite; }
+}
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+#hdr {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid transparent;
+  transition: background 220ms ease, backdrop-filter 220ms ease, border-color 220ms ease;
+}
+#hdr.scrolled {
+  background: rgba(28,28,30,.94);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-color: var(--w10);
+}
+
+/* Logo */
+.logo { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
+.logo-top { font-family: var(--ox); font-weight: 800; font-size: 21px; color: #fff; letter-spacing: -.01em; }
+.logo-slash { color: var(--ember); }
+.logo-sub { font-family: var(--ox); font-weight: 500; font-size: 9.5px; letter-spacing: .18em; color: var(--w50); margin-top: 3px; }
+
+/* Nav */
+.hnav { display: flex; align-items: center; gap: 38px; list-style: none; }
+.hnav a { font-size: 15px; color: var(--w70); text-decoration: none; transition: color 150ms ease; }
+.hnav a:hover { color: #fff; }
+
+/* Hamburger */
+.hbg { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+.hbg span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all 220ms ease; }
+.hbg.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hbg.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hbg.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav overlay */
+#mnav {
+  display: none; position: fixed; inset: 0; z-index: 299;
+  background: rgba(28,28,30,.97); flex-direction: column;
+  align-items: center; justify-content: center; gap: 32px;
+}
+#mnav.open { display: flex; }
+#mnav a.mlink { font-family: var(--ox); font-weight: 700; font-size: 32px; color: #fff; text-decoration: none; }
+#mnav-close { position: absolute; top: 22px; right: 24px; background: none; border: none; color: #fff; font-size: 26px; line-height: 1; }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  background: var(--jet);
+  display: grid; grid-template-columns: 58% 42%;
+  align-items: center;
+  padding: 0 48px;
+  position: relative; overflow: hidden;
+}
+/* Ember glow behind asset */
+#hero::after {
+  content: ''; position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+  width: 580px; height: 580px; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(232,87,28,.07) 0%, transparent 65%);
+}
+
+.hero-content { padding-top: 100px; padding-bottom: 90px; position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-flex; align-items: center;
+  border: 1px solid rgba(232,87,28,.32); border-radius: 100px;
+  padding: 5px 14px; margin-bottom: 36px;
+}
+.hero-badge .eyebrow { margin-bottom: 0; font-size: 10px; }
+
+.hero-h1 {
+  font-family: var(--ox); font-weight: 800;
+  font-size: clamp(58px, 6.2vw, 96px); line-height: .96;
+  color: #fff; margin-bottom: 28px;
+}
+.hero-h1 .hl { color: var(--ember-light); }
+
+.hero-sub {
+  font-size: 17px; line-height: 1.75; color: var(--w70);
+  max-width: 430px; margin-bottom: 48px;
+}
+
+.hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.hero-soft {
+  font-size: 14px; color: var(--w70); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color 150ms ease;
+}
+.hero-soft:hover { color: #fff; }
+
+/* Hero asset */
+.hero-asset { display: flex; align-items: center; justify-content: flex-end; overflow: visible; padding: 100px 0 90px; }
+.hero-parallax-wrap { width: 112%; max-width: 680px; margin-right: -48px; /* bleeds off right edge */ }
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+#about {
+  background: var(--jet);
+  padding: 128px 48px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 88px; align-items: center;
+}
+
+.about-vis { display: flex; flex-direction: column; gap: 22px; }
+.about-graphic {
+  width: 100%; aspect-ratio: 4/3; border-radius: 18px;
+  background: var(--teal); border: 1px solid var(--w10); overflow: hidden;
+}
+.founder-block {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px; border: 1px solid var(--w10); border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+.founder-ava {
+  width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
+  border: 2px solid rgba(232,87,28,.35); overflow: hidden; background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+}
+.founder-info h4 { font-family: var(--ox); font-weight: 600; font-size: 14.5px; margin-bottom: 2px; }
+.founder-info .ftitle { font-size: 12px; color: var(--w50); }
+.founder-info .fquote { font-size: 12.5px; color: var(--w70); font-style: italic; margin-top: 5px; line-height: 1.5; }
+
+.about-text h2 {
+  font-family: var(--ox); font-weight: 700;
+  font-size: clamp(28px, 2.8vw, 42px); line-height: 1.14;
+  margin-bottom: 24px;
+}
+.about-text p { color: var(--w70); font-size: 15.5px; margin-bottom: 16px; line-height: 1.75; }
+.about-text p:last-child { margin-bottom: 0; }
+
+/* ═══════════════════════════════════════════
+   EMAIL STRIP
+═══════════════════════════════════════════ */
+#estrip {
+  background: var(--navy);
+  padding: 64px 48px;
+  border-top: 1px solid var(--w10);
+  border-bottom: 1px solid var(--w10);
+}
+.estrip-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 48px;
+}
+.estrip-copy { font-size: 20px; line-height: 1.55; max-width: 380px; }
+.estrip-copy strong { color: var(--ember-light); font-weight: 500; }
+
+.estrip-form-wrap { display: flex; flex-direction: column; gap: 8px; }
+.estrip-row { display: flex; gap: 12px; }
+.e-inp {
+  padding: 13px 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 100px;
+  background: transparent; color: #fff; font-family: var(--dm); font-size: 15px;
+  outline: none; min-width: 260px; transition: border-color 150ms ease;
+}
+.e-inp::placeholder { color: var(--w50); }
+.e-inp:focus { border-color: var(--ember-light); }
+.e-caption { font-size: 12px; font-weight: 300; color: var(--w50); padding-left: 8px; }
+.e-success {
+  display: none; align-items: center; gap: 10px;
+  font-family: var(--ox); font-weight: 600; font-size: 16px; color: var(--ember-light);
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+#services {
+  background: var(--jet); padding: 128px 48px;
+}
+.sec-hdr { text-align: center; margin-bottom: 72px; }
+.sec-hdr h2 { font-family: var(--ox); font-weight: 700; font-size: clamp(28px, 2.8vw, 42px); margin-top: 12px; }
+.sec-hdr p { margin-top: 14px; color: var(--w70); font-size: 16px; max-width: 500px; margin-inline: auto; line-height: 1.7; }
+
+/* Desktop tabs */
+.svc-desk { display: grid; grid-template-columns: 38% 62%; border-top: 1px solid var(--w10); }
+.tab-col { border-right: 1px solid var(--w10); }
+.tab-item {
+  padding: 26px 30px 26px 22px; border-bottom: 1px solid var(--w10);
+  cursor: pointer; position: relative; transition: background 150ms ease;
+  list-style: none;
+}
+.tab-item::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--ember); transform: scaleY(0); transform-origin: top;
+  transition: transform 220ms ease;
+}
+.tab-item.active::before { transform: scaleY(1); }
+.tab-lbl {
+  font-family: var(--ox); font-weight: 600; font-size: 17px; color: var(--w70);
+  opacity: .5; transition: opacity 150ms ease;
+}
+.tab-item.active .tab-lbl { opacity: 1; color: #fff; }
+.tab-sub { font-size: 12.5px; color: var(--w30); margin-top: 4px; display: none; }
+.tab-item.active .tab-sub { display: block; }
+
+/* Panels */
+.panel-col { position: relative; padding: 32px 0 32px 52px; min-height: 360px; }
+.panel {
+  position: absolute; top: 32px; left: 52px; right: 0;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+  pointer-events: none;
+}
+.panel.active { opacity: 1; transform: none; pointer-events: auto; position: relative; top: 0; left: 0; }
+
+.panel-ico {
+  width: 50px; height: 50px; border-radius: 13px;
+  background: rgba(232,87,28,.11); border: 1px solid rgba(232,87,28,.22);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+}
+.panel h3 { font-family: var(--ox); font-weight: 600; font-size: 22px; margin-bottom: 20px; }
+.panel-feats { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+.panel-feats li { display: flex; gap: 12px; font-size: 15px; color: var(--w70); align-items: flex-start; line-height: 1.6; }
+.panel-feats li::before { content: ''; width: 6px; height: 6px; background: var(--ember); border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
+.panel-outcome { font-style: italic; color: var(--w50); font-size: 14px; line-height: 1.65; border-left: 2px solid rgba(232,87,28,.3); padding-left: 14px; }
+
+/* Mobile accordion */
+.svc-mob { display: none; }
+.acc { border-bottom: 1px solid var(--w10); }
+.acc:first-child { border-top: 1px solid var(--w10); }
+.acc-btn {
+  width: 100%; background: none; border: none; color: #fff;
+  font-family: var(--ox); font-weight: 600; font-size: 17px;
+  padding: 22px 0; display: flex; justify-content: space-between; align-items: center;
+  text-align: left;
+}
+.acc-chev { transition: transform 260ms ease-out; flex-shrink: 0; }
+.acc.open .acc-chev { transform: rotate(180deg); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height 360ms ease-out; }
+.acc.open .acc-body { max-height: 700px; }
+.acc-inner { padding-bottom: 24px; }
+.acc-inner ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.acc-inner ul li { display: flex; gap: 10px; font-size: 14.5px; color: var(--w70); line-height: 1.6; }
+.acc-inner ul li::before { content: ''; width: 5px; height: 5px; background: var(--ember); border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
+.acc-inner .outcome { font-style: italic; color: var(--w50); font-size: 13.5px; }
+
+/* ═══════════════════════════════════════════
+   WHY CHOOSE US
+═══════════════════════════════════════════ */
+#why { background: var(--teal); padding: 128px 48px; }
+.why-hdr { margin-bottom: 72px; }
+.why-hdr h2 { font-family: var(--ox); font-weight: 700; font-size: clamp(28px, 2.8vw, 42px); margin-top: 12px; }
+
+.why-row {
+  display: grid; grid-template-columns: 76px 1fr;
+  gap: 48px; align-items: start;
+  padding: 48px 0; border-top: 1px solid var(--w10);
+}
+.why-row:last-child { border-bottom: 1px solid var(--w10); }
+.why-num { font-family: var(--ox); font-weight: 800; font-size: 58px; color: var(--ember); line-height: 1; }
+.why-content h3 { font-family: var(--ox); font-weight: 700; font-size: 22px; margin-bottom: 12px; }
+.why-content p { font-size: 15px; color: var(--w70); line-height: 1.78; max-width: 580px; }
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+#contact {
+  background: var(--jet); padding: 128px 48px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+
+.contact-l h2 {
+  font-family: var(--ox); font-weight: 700;
+  font-size: clamp(32px, 3.1vw, 50px); line-height: 1.1; margin-bottom: 36px;
+}
+.contact-l h2 .hl { color: var(--ember-light); }
+
+.demo-list { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.demo-list li { display: flex; gap: 16px; align-items: flex-start; }
+.step-n {
+  width: 28px; height: 28px; flex-shrink: 0;
+  background: rgba(232,87,28,.12); border-radius: 50%;
+  font-family: var(--ox); font-weight: 600; font-size: 12px; color: var(--ember-light);
+  display: flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+.demo-list li p { font-size: 15px; color: var(--w70); line-height: 1.68; }
+
+/* Form card */
+.form-card { background: var(--navy); border: 1px solid var(--w10); border-radius: 16px; padding: 38px; }
+
+.pills-lbl { font-family: var(--ox); font-weight: 500; font-size: 11px; letter-spacing: .1em; color: var(--w50); display: block; margin-bottom: 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.pill {
+  padding: 8px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 100px;
+  background: transparent; color: var(--w50);
+  font-family: var(--ox); font-weight: 500; font-size: 13px;
+  transition: all 150ms ease;
+}
+.pill:hover { border-color: rgba(255,255,255,.35); color: var(--w70); }
+.pill.sel { background: var(--ember); border-color: var(--ember); color: #fff; }
+
+.form-flds { display: flex; flex-direction: column; gap: 13px; margin-bottom: 22px; }
+.frow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.fi {
+  width: 100%; padding: 13px 17px;
+  background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: 10px;
+  color: #fff; font-family: var(--dm); font-size: 15px; outline: none;
+  transition: border-color 150ms ease;
+}
+.fi::placeholder { color: var(--w50); }
+.fi:focus { border-color: var(--ember-light); }
+
+.form-note { text-align: center; font-size: 12px; font-weight: 300; color: var(--w30); margin-top: 13px; }
+.form-success { display: none; text-align: center; padding: 28px 0; }
+.form-success h3 { font-family: var(--ox); font-weight: 700; font-size: 22px; color: var(--ember-light); margin-bottom: 10px; }
+.form-success p { color: var(--w70); font-size: 14px; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+#footer {
+  background: var(--navy); padding: 56px 48px 36px;
+  border-top: 1px solid var(--w10);
+}
+.footer-blog { padding-bottom: 40px; border-bottom: 1px solid var(--w10); }
+.fb-tag { font-family: var(--ox); font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--w30); margin-bottom: 18px; display: block; }
+.fb-empty { font-size: 15px; color: var(--w70); }
+.fb-empty a { color: var(--ember-light); text-decoration: none; }
+.fb-empty a:hover { text-decoration: underline; }
+
+.footer-btm { padding-top: 30px; display: flex; align-items: center; justify-content: space-between; }
+.fnav { display: flex; gap: 30px; list-style: none; }
+.fnav a { font-size: 14px; color: var(--w50); text-decoration: none; transition: color 150ms ease; }
+.fnav a:hover { color: #fff; }
+.fcopy { font-size: 12px; font-weight: 300; color: var(--w30); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  #hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 60px; }
+  .hero-content { padding-top: 120px; padding-bottom: 0; }
+  .hero-asset { justify-content: center; padding: 40px 0 60px; }
+  .hero-parallax-wrap { width: 88%; margin-right: 0; }
+
+  #about { grid-template-columns: 1fr; gap: 52px; padding: 88px 48px; }
+  #contact { grid-template-columns: 1fr; gap: 56px; padding: 88px 48px; }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — MOBILE
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  #hdr { padding: 18px 24px; }
+  .hnav, #hdr > .btn { display: none; }
+  .hbg { display: flex; }
+
+  #hero, #about, #estrip, #services, #why, #contact { padding-left: 24px; padding-right: 24px; }
+  #footer { padding: 48px 24px 32px; }
+
+  .hero-h1 { font-size: clamp(44px, 11.5vw, 62px); }
+  .hero-parallax-wrap { width: 100%; }
+
+  .estrip-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .estrip-row { flex-direction: column; gap: 12px; }
+  .e-inp { min-width: unset; width: 100%; border-radius: 12px; }
+
+  .svc-desk { display: none; }
+  .svc-mob { display: block; }
+
+  .why-row { grid-template-columns: 1fr; gap: 10px; padding: 36px 0; }
+  .why-num { font-size: 46px; }
+
+  .frow2 { grid-template-columns: 1fr; }
+  .footer-btm { flex-direction: column; gap: 22px; align-items: flex-start; }
+  .fnav { flex-wrap: wrap; gap: 18px; }
+
+  #about { padding: 80px 24px; }
+  #contact { padding: 80px 24px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     HEADER
+══════════════════════════════ -->
+<header id="hdr">
+  <a href="#" class="logo" aria-label="EMBER AI Solutions">
+    <span class="logo-top">EMBER<span class="logo-slash"> /</span></span>
+    <span class="logo-sub">AI SOLUTIONS</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="hnav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Blog</a></li>
+    </ul>
+  </nav>
+  <a href="#contact" class="btn">Book Demo <span class="arr">→</span></a>
+  <button class="hbg" id="hbg" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile overlay -->
+<nav id="mnav" aria-label="Mobile navigation">
+  <button id="mnav-close" aria-label="Close menu">✕</button>
+  <a href="#about"    class="mlink">About</a>
+  <a href="#services" class="mlink">Services</a>
+  <a href="#why"      class="mlink">Why Us</a>
+  <a href="#contact"  class="mlink">Blog</a>
+  <a href="#contact"  class="btn">Book Demo <span class="arr">→</span></a>
+</nav>
+
+<main>
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="eyebrow">AI Solutions for Business</span>
+    </div>
+    <h1 class="hero-h1">
+      AI THAT<br>
+      <span class="hl">CLOSES</span><br>
+      DEALS.
+    </h1>
+    <p class="hero-sub">Enterprise-grade AI that qualifies leads, handles follow-up, and drives revenue — built specifically for Nairobi's most competitive industries.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn">Get a Free Demo <span class="arr">→</span></a>
+      <a href="#estrip" class="hero-soft">Or receive our industry guide ↓</a>
+    </div>
+  </div>
+
+  <!-- Hero asset — bleeds off right edge -->
+  <div class="hero-asset" aria-hidden="true">
+    <div class="hero-parallax-wrap" id="hero-parallax">
+      <div class="floats">
+
+<!-- ══════ HERO DASHBOARD SVG ══════ -->
+<svg viewBox="0 0 560 460" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+  <defs>
+    <linearGradient id="areag" x1="280" y1="200" x2="280" y2="370" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#E8571C" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#E8571C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardg" x1="260" y1="50" x2="260" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#162645"/>
+      <stop offset="100%" stop-color="#0F1F3D"/>
+    </linearGradient>
+    <filter id="eglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient glow -->
+  <ellipse cx="300" cy="240" rx="260" ry="190" fill="rgba(232,87,28,.045)"/>
+
+  <!-- ── MAIN DASHBOARD CARD ── -->
+  <rect x="30" y="52" width="462" height="336" rx="20" fill="url(#cardg)"/>
+  <rect x="30" y="52" width="462" height="336" rx="20" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+
+  <!-- Card header band -->
+  <rect x="31" y="53" width="460" height="52" rx="19" fill="rgba(255,255,255,.025)"/>
+  <line x1="30" y1="105" x2="492" y2="105" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+
+  <!-- Status dot + label -->
+  <circle cx="57" cy="79" r="9" fill="rgba(232,87,28,.14)"/>
+  <circle cx="57" cy="79" r="5" fill="#E8571C" filter="url(#eglow)"/>
+  <text x="74" y="84" font-family="Oxanium,sans-serif" font-size="12" font-weight="500" letter-spacing="2" fill="rgba(255,255,255,.42)">LEAD ANALYTICS</text>
+
+  <!-- Header dots -->
+  <circle cx="459" cy="79" r="3.5" fill="rgba(255,255,255,.1)"/>
+  <circle cx="471" cy="79" r="3.5" fill="rgba(255,255,255,.1)"/>
+  <circle cx="483" cy="79" r="3.5" fill="rgba(255,255,255,.1)"/>
+
+  <!-- ── KPI ROW ── -->
+  <!-- KPI 1 -->
+  <text x="58" y="145" font-family="Oxanium,sans-serif" font-size="30" font-weight="800" fill="white">1,247</text>
+  <text x="58" y="163" font-family="DM Sans,sans-serif" font-size="12" fill="rgba(255,255,255,.36)">Total Leads</text>
+  <rect x="58" y="170" width="46" height="18" rx="9" fill="rgba(232,87,28,.18)"/>
+  <text x="81" y="183" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="10" font-weight="600" fill="#FF7040">↑ 47%</text>
+
+  <line x1="228" y1="118" x2="228" y2="198" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+
+  <!-- KPI 2 -->
+  <text x="248" y="145" font-family="Oxanium,sans-serif" font-size="30" font-weight="800" fill="white">23.4%</text>
+  <text x="248" y="163" font-family="DM Sans,sans-serif" font-size="12" fill="rgba(255,255,255,.36)">Conv. Rate</text>
+  <rect x="248" y="170" width="52" height="18" rx="9" fill="rgba(232,87,28,.12)"/>
+  <text x="274" y="183" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="10" font-weight="600" fill="#FF7040">+2.1pp</text>
+
+  <line x1="403" y1="118" x2="403" y2="198" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+
+  <!-- KPI 3 -->
+  <text x="421" y="145" font-family="Oxanium,sans-serif" font-size="30" font-weight="800" fill="#E8571C">2.3s</text>
+  <text x="421" y="163" font-family="DM Sans,sans-serif" font-size="12" fill="rgba(255,255,255,.36)">Avg Response</text>
+
+  <!-- KPI / Chart divider -->
+  <line x1="58" y1="200" x2="492" y2="200" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+
+  <!-- ── CHART AREA ── -->
+  <!-- Grid lines -->
+  <line x1="58" y1="222" x2="492" y2="222" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+  <line x1="58" y1="252" x2="492" y2="252" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+  <line x1="58" y1="282" x2="492" y2="282" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+  <line x1="58" y1="312" x2="492" y2="312" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+
+  <!-- Area fill -->
+  <path d="M58,335 L58,312 C100,310 130,296 168,282 C214,264 244,250 284,234 C322,218 360,213 396,211 C424,209 455,213 492,211 L492,335 Z" fill="url(#areag)"/>
+
+  <!-- Chart line -->
+  <path d="M58,312 C100,310 130,296 168,282 C214,264 244,250 284,234 C322,218 360,213 396,211 C424,209 455,213 492,211" stroke="#E8571C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Data points -->
+  <circle cx="168" cy="282" r="4"   fill="#E8571C"/>
+  <circle cx="284" cy="234" r="4"   fill="#E8571C"/>
+  <circle cx="396" cy="211" r="5.5" fill="#E8571C" stroke="#0F1F3D" stroke-width="2"/>
+
+  <!-- Live tooltip -->
+  <rect x="360" y="191" width="80" height="20" rx="7" fill="#E8571C"/>
+  <text x="400" y="205" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="11" font-weight="700" fill="white">Live ↑ 47%</text>
+  <polygon points="400,211 395,211 400,218" fill="#E8571C"/>
+
+  <!-- Month labels -->
+  <text x="58"  y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,.2)">Jan</text>
+  <text x="144" y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,.2)">Mar</text>
+  <text x="230" y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,.2)">May</text>
+  <text x="316" y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,.2)">Jul</text>
+  <text x="402" y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,.2)">Sep</text>
+  <text x="488" y="350" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,.2)">Nov</text>
+
+  <!-- Card bottom strip -->
+  <line x1="30" y1="362" x2="492" y2="362" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+  <circle cx="56" cy="376" r="4"   fill="#E8571C" opacity=".85"/>
+  <circle cx="56" cy="376" r="8"   fill="#E8571C" opacity=".1"/>
+  <text x="68" y="380" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,.28)">AI active · processing 12 leads now</text>
+  <text x="492" y="380" text-anchor="end" font-family="Oxanium,sans-serif" font-size="11" font-weight="500" fill="rgba(232,87,28,.5)">EMBER</text>
+
+  <!-- ── FLOATING CARD: AI Status (top right) ── -->
+  <rect x="348" y="2"  width="212" height="54" rx="14" fill="#0D2B28"/>
+  <rect x="348" y="2"  width="212" height="54" rx="14" stroke="rgba(232,87,28,.28)" stroke-width="1"/>
+  <circle cx="372" cy="29" r="9" fill="rgba(232,87,28,.12)"/>
+  <circle cx="372" cy="29" r="5" fill="#E8571C" filter="url(#eglow)"/>
+  <text x="388" y="23" font-family="Oxanium,sans-serif" font-size="9" font-weight="500" letter-spacing="1.5" fill="rgba(255,255,255,.38)">AI STATUS</text>
+  <text x="388" y="39" font-family="Oxanium,sans-serif" font-size="16" font-weight="700" fill="white">Online · 24/7</text>
+
+  <!-- ── FLOATING CARD: Response Time (bottom left) ── -->
+  <rect x="0"  y="363" width="164" height="97" rx="14" fill="#162645"/>
+  <rect x="0"  y="363" width="164" height="97" rx="14" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <text x="18" y="389" font-family="Oxanium,sans-serif" font-size="9" font-weight="500" letter-spacing="1.5" fill="rgba(255,255,255,.32)">RESPONSE TIME</text>
+  <text x="18" y="426" font-family="Oxanium,sans-serif" font-size="38" font-weight="800" fill="white">2.3s</text>
+  <rect x="18" y="436" width="128" height="18" rx="9" fill="rgba(232,87,28,.1)"/>
+  <rect x="18" y="436" width="80"  height="18" rx="9" fill="rgba(232,87,28,.28)"/>
+  <text x="68" y="449" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#FF7040" font-weight="500">94% faster</text>
+
+  <!-- ── Node decorations (left edge) ── -->
+  <circle cx="12" cy="152" r="3.5" fill="rgba(232,87,28,.55)"/>
+  <circle cx="14" cy="214" r="2.5" fill="rgba(255,255,255,.12)"/>
+  <circle cx="10" cy="278" r="2"   fill="rgba(255,255,255,.1)"/>
+  <circle cx="14" cy="338" r="3"   fill="rgba(232,87,28,.3)"/>
+  <line x1="12" y1="152" x2="14" y2="214" stroke="rgba(232,87,28,.15)" stroke-width="1" stroke-dasharray="3,4"/>
+  <line x1="14" y1="214" x2="10" y2="278" stroke="rgba(255,255,255,.07)" stroke-width="1" stroke-dasharray="3,4"/>
+  <line x1="10" y1="278" x2="14" y2="338" stroke="rgba(232,87,28,.12)" stroke-width="1" stroke-dasharray="3,4"/>
+</svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     ABOUT
+══════════════════════════════ -->
+<section id="about" aria-label="About Ember AI">
+  <div class="about-vis rev">
+    <!-- Abstract AI network graphic -->
+    <div class="about-graphic">
+<svg viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="28" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="0"  cy="0"  r=".9" fill="rgba(255,255,255,.055)"/>
+      <circle cx="14" cy="12" r=".9" fill="rgba(255,255,255,.055)"/>
+    </pattern>
+    <filter id="ng" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dot grid background -->
+  <rect width="480" height="360" fill="url(#dots)"/>
+
+  <!-- Connection lines — regular (dim) -->
+  <!-- Row 1 -->
+  <line x1="52"  y1="55"  x2="132" y2="38"  stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <line x1="132" y1="38"  x2="224" y2="62"  stroke="rgba(232,87,28,.18)"   stroke-width="1"/>
+  <line x1="224" y1="62"  x2="328" y2="42"  stroke="rgba(232,87,28,.14)"   stroke-width="1"/>
+  <line x1="328" y1="42"  x2="424" y2="68"  stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <!-- Diagonal R1→R2 -->
+  <line x1="52"  y1="55"  x2="36"  y2="148" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+  <line x1="132" y1="38"  x2="116" y2="172" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <line x1="224" y1="62"  x2="204" y2="140" stroke="rgba(232,87,28,.2)"    stroke-width="1"/>
+  <line x1="328" y1="42"  x2="292" y2="158" stroke="rgba(232,87,28,.18)"   stroke-width="1"/>
+  <line x1="424" y1="68"  x2="384" y2="142" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <!-- Row 2 -->
+  <line x1="36"  y1="148" x2="116" y2="172" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <line x1="116" y1="172" x2="204" y2="140" stroke="rgba(232,87,28,.18)"   stroke-width="1"/>
+  <line x1="204" y1="140" x2="292" y2="158" stroke="rgba(232,87,28,.24)"   stroke-width="1.2"/>
+  <line x1="292" y1="158" x2="384" y2="142" stroke="rgba(232,87,28,.16)"   stroke-width="1"/>
+  <line x1="384" y1="142" x2="455" y2="166" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <!-- Diagonal R2→R3 -->
+  <line x1="36"  y1="148" x2="68"  y2="248" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+  <line x1="116" y1="172" x2="156" y2="232" stroke="rgba(232,87,28,.16)"   stroke-width="1"/>
+  <line x1="204" y1="140" x2="156" y2="232" stroke="rgba(232,87,28,.18)"   stroke-width="1"/>
+  <line x1="292" y1="158" x2="248" y2="268" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <line x1="384" y1="142" x2="340" y2="248" stroke="rgba(232,87,28,.2)"    stroke-width="1"/>
+  <line x1="455" y1="166" x2="432" y2="252" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+  <!-- Row 3 -->
+  <line x1="68"  y1="248" x2="156" y2="232" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <line x1="156" y1="232" x2="248" y2="268" stroke="rgba(232,87,28,.18)"   stroke-width="1"/>
+  <line x1="248" y1="268" x2="340" y2="248" stroke="rgba(232,87,28,.2)"    stroke-width="1"/>
+  <line x1="340" y1="248" x2="432" y2="252" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <!-- Diagonal R3→R4 -->
+  <line x1="68"  y1="248" x2="112" y2="328" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+  <line x1="156" y1="232" x2="212" y2="318" stroke="rgba(232,87,28,.15)"   stroke-width="1"/>
+  <line x1="340" y1="248" x2="308" y2="335" stroke="rgba(232,87,28,.15)"   stroke-width="1"/>
+  <line x1="432" y1="252" x2="408" y2="316" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+  <!-- Row 4 -->
+  <line x1="112" y1="328" x2="212" y2="318" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <line x1="212" y1="318" x2="308" y2="335" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+  <line x1="308" y1="335" x2="408" y2="316" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+
+  <!-- Regular nodes -->
+  <circle cx="52"  cy="55"  r="5" fill="rgba(255,255,255,.14)"/>
+  <circle cx="132" cy="38"  r="5" fill="rgba(255,255,255,.12)"/>
+  <circle cx="328" cy="42"  r="5" fill="rgba(255,255,255,.12)"/>
+  <circle cx="424" cy="68"  r="5" fill="rgba(255,255,255,.1)"/>
+  <circle cx="36"  cy="148" r="4" fill="rgba(255,255,255,.1)"/>
+  <circle cx="116" cy="172" r="5" fill="rgba(255,255,255,.12)"/>
+  <circle cx="384" cy="142" r="5" fill="rgba(255,255,255,.1)"/>
+  <circle cx="455" cy="166" r="4" fill="rgba(255,255,255,.09)"/>
+  <circle cx="68"  cy="248" r="4" fill="rgba(255,255,255,.1)"/>
+  <circle cx="248" cy="268" r="5" fill="rgba(255,255,255,.12)"/>
+  <circle cx="432" cy="252" r="4" fill="rgba(255,255,255,.09)"/>
+  <circle cx="112" cy="328" r="4" fill="rgba(255,255,255,.1)"/>
+  <circle cx="212" cy="318" r="5" fill="rgba(255,255,255,.11)"/>
+  <circle cx="308" cy="335" r="4" fill="rgba(255,255,255,.1)"/>
+  <circle cx="408" cy="316" r="4" fill="rgba(255,255,255,.09)"/>
+
+  <!-- Highlighted nodes — Ember orange hubs -->
+  <!-- n3: 224,62 -->
+  <circle cx="224" cy="62"  r="14" fill="rgba(232,87,28,.1)" filter="url(#ng)"/>
+  <circle cx="224" cy="62"  r="7"  fill="#E8571C"/>
+  <!-- n8: 204,140 -->
+  <circle cx="204" cy="140" r="16" fill="rgba(232,87,28,.12)" filter="url(#ng)"/>
+  <circle cx="204" cy="140" r="8"  fill="#E8571C"/>
+  <!-- n9: 292,158 -->
+  <circle cx="292" cy="158" r="18" fill="rgba(232,87,28,.14)" filter="url(#ng)"/>
+  <circle cx="292" cy="158" r="9"  fill="#E8571C"/>
+  <!-- n13: 156,232 -->
+  <circle cx="156" cy="232" r="15" fill="rgba(232,87,28,.1)" filter="url(#ng)"/>
+  <circle cx="156" cy="232" r="7"  fill="#E8571C"/>
+  <!-- n15: 340,248 -->
+  <circle cx="340" cy="248" r="14" fill="rgba(232,87,28,.1)" filter="url(#ng)"/>
+  <circle cx="340" cy="248" r="7"  fill="#E8571C"/>
+
+  <!-- Label chips on key nodes -->
+  <rect x="232" y="52"  width="62" height="18" rx="9" fill="rgba(232,87,28,.18)"/>
+  <text x="263" y="65"  text-anchor="middle" font-family="Oxanium,sans-serif" font-size="9" font-weight="600" fill="#FF7040">QUALIFY</text>
+  <rect x="212" y="153" width="60" height="18" rx="9" fill="rgba(232,87,28,.18)"/>
+  <text x="242" y="166" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="9" font-weight="600" fill="#FF7040">ENGAGE</text>
+  <rect x="300" y="170" width="54" height="18" rx="9" fill="rgba(232,87,28,.18)"/>
+  <text x="327" y="183" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="9" font-weight="600" fill="#FF7040">CLOSE</text>
+
+  <!-- Central label -->
+  <text x="240" y="186" text-anchor="middle" font-family="Oxanium,sans-serif" font-size="11" font-weight="500" letter-spacing="2" fill="rgba(255,255,255,.22)">EMBER AI NETWORK</text>
+</svg>
+    </div>
+
+    <!-- Founder credibility block -->
+    <div class="founder-block">
+      <div class="founder-ava">
+        <svg viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="27" cy="27" r="27" fill="#0F1F3D"/>
+          <circle cx="27" cy="22" r="9" fill="rgba(232,87,28,.5)"/>
+          <ellipse cx="27" cy="42" rx="14" ry="9" fill="rgba(232,87,28,.35)"/>
+          <text x="27" y="26" text-anchor="middle" dominant-baseline="middle" font-family="Oxanium,sans-serif" font-size="13" font-weight="800" fill="white">BO</text>
+        </svg>
+      </div>
+      <div class="founder-info">
+        <h4>Brian Omondi</h4>
+        <div class="ftitle">Founder &amp; CEO, EMBER AI Solutions</div>
+        <div class="fquote">"Building AI infrastructure for East African business, from Nairobi."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-text rev d1">
+    <span class="eyebrow">About Us</span>
+    <h2>The gap between your pipeline and your next 500 clients is a workflow problem.</h2>
+    <p>Kenyan businesses are competing in a market that moves faster every year. But the tools that could accelerate growth — AI-powered lead qualification, automated follow-up, 24/7 inquiry response — have been priced and built for multinationals in San Francisco, not businesses in Westlands.</p>
+    <p>EMBER closes that gap. We build AI systems calibrated to how business actually operates in East Africa: the communication styles, the decision cycles, the industries that drive the economy.</p>
+    <p>We work with four specific sectors — car dealerships, real estate agencies, travel companies, and hotels — because depth beats breadth. We know your customers, your workflows, and your pressure points better than any generalist platform can.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     EMAIL STRIP
+══════════════════════════════ -->
+<section id="estrip" aria-label="Get the AI implementation guide">
+  <div class="estrip-inner rev">
+    <p class="estrip-copy">Get our <strong>AI Implementation Guide</strong> for your industry — free.</p>
+    <div class="estrip-form-wrap">
+      <form class="estrip-row" id="eform" novalidate>
+        <input type="email" class="e-inp" id="e-inp" placeholder="Enter your email address" aria-label="Email address" required>
+        <button type="submit" class="btn">Send it to me <span class="arr">→</span></button>
+      </form>
+      <div class="e-success" id="e-success" role="status">✓&nbsp; Sent. Check your inbox.</div>
+      <p class="e-caption">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SERVICES
+══════════════════════════════ -->
+<section id="services" aria-label="Services">
+  <div class="sec-hdr rev">
+    <span class="eyebrow">What We Do</span>
+    <h2>AI solutions built for your industry.</h2>
+    <p>Four verticals. Precise implementations. Not a generic platform — a system built around how your business actually works.</p>
+  </div>
+
+  <!-- ── DESKTOP TABS ── -->
+  <div class="svc-desk rev d1">
+    <ul class="tab-col" role="tablist" aria-label="Select industry">
+      <li class="tab-item active" role="tab" aria-selected="true"  aria-controls="p0" id="t0" tabindex="0">
+        <div class="tab-lbl">Car Dealerships</div>
+        <div class="tab-sub">Lead automation &amp; qualification</div>
+      </li>
+      <li class="tab-item" role="tab" aria-selected="false" aria-controls="p1" id="t1" tabindex="-1">
+        <div class="tab-lbl">Real Estate</div>
+        <div class="tab-sub">Property matching &amp; nurturing</div>
+      </li>
+      <li class="tab-item" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">
+        <div class="tab-lbl">Travel Agencies</div>
+        <div class="tab-sub">Booking AI &amp; client retention</div>
+      </li>
+      <li class="tab-item" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">
+        <div class="tab-lbl">Hotels</div>
+        <div class="tab-sub">Guest experience &amp; revenue</div>
+      </li>
+    </ul>
+
+    <div class="panel-col">
+      <!-- Car Dealerships -->
+      <div class="panel active" id="p0" role="tabpanel" aria-labelledby="t0">
+        <div class="panel-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 11L7.5 4h9L19 11M5 11v6h1.5v2h2v-2h7v2h2v-2H19v-6M5 11h14M8 15.5h2M14 15.5h2" stroke="#E8571C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>AI-Powered Dealership Lead Engine</h3>
+        <ul class="panel-feats">
+          <li>24/7 automated lead qualification from website, Facebook, and WhatsApp inquiries — no manual sorting.</li>
+          <li>AI chatbot trained on your exact inventory: pricing, specs, and availability answered instantly.</li>
+          <li>Multi-step follow-up sequences for cold leads at 1-day, 3-day, and 7-day intervals.</li>
+          <li>Test drive appointment booking automation — prospects self-schedule without calling your floor.</li>
+        </ul>
+        <p class="panel-outcome">"Dealerships using EMBER report a 40% increase in qualified appointments within 90 days of deployment."</p>
+      </div>
+      <!-- Real Estate -->
+      <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+        <div class="panel-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9.5L12 3l9 6.5V21H15v-5h-6v5H3V9.5Z" stroke="#E8571C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Real Estate AI Platform</h3>
+        <ul class="panel-feats">
+          <li>Smart property matching — AI pairs buyer budget and preferences with available listings in seconds.</li>
+          <li>Automated seller valuation reports delivered to inquiries within minutes, not hours.</li>
+          <li>Multi-channel nurturing: email, SMS, and WhatsApp sequences tailored by property category.</li>
+          <li>24/7 response to portal inquiries — no lead goes cold while your agents are off the clock.</li>
+        </ul>
+        <p class="panel-outcome">"Real estate clients report 3× faster lead response times and a 28% improvement in conversion rates."</p>
+      </div>
+      <!-- Travel Agencies -->
+      <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+        <div class="panel-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E8571C" stroke-width="1.5"/><path d="M12 3C12 3 8 7 8 12s4 9 4 9M12 3c0 0 4 4 4 9s-4 9-4 9M3 12h18" stroke="#E8571C" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Travel Agency AI Suite</h3>
+        <ul class="panel-feats">
+          <li>Personalized itinerary AI that builds detailed proposals from budget, interests, and past travel history.</li>
+          <li>AI booking assistant handles route queries, package comparisons, and real-time availability checks.</li>
+          <li>Automated retention campaigns triggered by booking anniversaries and seasonal travel windows.</li>
+          <li>Price alert automation — AI notifies shortlisted clients the moment a flight or package drops.</li>
+        </ul>
+        <p class="panel-outcome">"Travel agency clients report 35% more repeat bookings within 6 months of going live."</p>
+      </div>
+      <!-- Hotels -->
+      <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+        <div class="panel-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="15" rx="2" stroke="#E8571C" stroke-width="1.5"/><path d="M2 11h20M7 2v5M17 2v5M10 15h4v4h-4v-4Z" stroke="#E8571C" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Hotel Intelligence System</h3>
+        <ul class="panel-feats">
+          <li>AI front-desk assistant handles room inquiries, rate questions, and booking confirmations around the clock.</li>
+          <li>Guest experience automation: pre-arrival preference capture, in-stay requests, and targeted upsell sequences.</li>
+          <li>Revenue optimization with dynamic rate recommendations based on occupancy patterns and local events.</li>
+          <li>Automated review response and reputation monitoring across TripAdvisor, Google, and Booking.com.</li>
+        </ul>
+        <p class="panel-outcome">"Hotel clients see 22% direct booking increases and measurably higher guest satisfaction scores."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOBILE ACCORDION ── -->
+  <div class="svc-mob">
+    <!-- Car Dealerships -->
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false" aria-controls="a0">
+        Car Dealerships
+        <svg class="acc-chev" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="a0">
+        <div class="acc-inner">
+          <ul>
+            <li>24/7 lead qualification from website, Facebook &amp; WhatsApp</li>
+            <li>AI chatbot trained on your inventory — pricing and availability instantly</li>
+            <li>Automated follow-up sequences for cold leads</li>
+            <li>Self-serve test drive appointment booking</li>
+          </ul>
+          <p class="outcome">"40% more qualified appointments in 90 days."</p>
+        </div>
+      </div>
+    </div>
+    <!-- Real Estate -->
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false" aria-controls="a1">
+        Real Estate
+        <svg class="acc-chev" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="a1">
+        <div class="acc-inner">
+          <ul>
+            <li>Smart property matching from buyer preferences</li>
+            <li>Automated valuation reports in minutes</li>
+            <li>Email, SMS, and WhatsApp nurturing sequences</li>
+            <li>24/7 response to portal inquiries</li>
+          </ul>
+          <p class="outcome">"3× faster response times. 28% higher conversions."</p>
+        </div>
+      </div>
+    </div>
+    <!-- Travel -->
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false" aria-controls="a2">
+        Travel Agencies
+        <svg class="acc-chev" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="a2">
+        <div class="acc-inner">
+          <ul>
+            <li>Personalized itinerary AI from budget and interests</li>
+            <li>AI booking assistant for routes, pricing, availability</li>
+            <li>Automated client retention campaigns</li>
+            <li>Price-drop alert automation for shortlisted trips</li>
+          </ul>
+          <p class="outcome">"35% more repeat bookings in 6 months."</p>
+        </div>
+      </div>
+    </div>
+    <!-- Hotels -->
+    <div class="acc">
+      <button class="acc-btn" aria-expanded="false" aria-controls="a3">
+        Hotels
+        <svg class="acc-chev" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="a3">
+        <div class="acc-inner">
+          <ul>
+            <li>AI front-desk for inquiries, availability &amp; bookings 24/7</li>
+            <li>Guest experience &amp; pre-arrival preference automation</li>
+            <li>Dynamic rate recommendations by occupancy</li>
+            <li>Automated review response across platforms</li>
+          </ul>
+          <p class="outcome">"22% direct booking increase."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════ -->
+<section id="why" aria-label="Why choose EMBER">
+  <div class="why-hdr">
+    <span class="eyebrow">Why Choose Us</span>
+    <h2>The advantages that actually matter.</h2>
+  </div>
+
+  <div class="why-row rev">
+    <div class="why-num">01</div>
+    <div class="why-content">
+      <h3>Local Expertise, Not a Generic Playbook</h3>
+      <p>We understand how Kenyan car dealerships, hotels, travel agencies, and real estate firms actually operate — their workflows, their pressure points, their market. The AI we deploy reflects that knowledge. It is not a template built for a buyer in San Francisco and copy-pasted into Nairobi.</p>
+    </div>
+  </div>
+  <div class="why-row rev d1">
+    <div class="why-num">02</div>
+    <div class="why-content">
+      <h3>Local Presence, Not a Distant Vendor</h3>
+      <p>We operate in Nairobi. Same timezone. Reachable by phone. Available for in-person onboarding and quarterly reviews. When something needs fixing, we are available same day — not through a support ticket managed from a different continent.</p>
+    </div>
+  </div>
+  <div class="why-row rev d2">
+    <div class="why-num">03</div>
+    <div class="why-content">
+      <h3>Built by People Who Know This Market</h3>
+      <p>We are fellow countrymen. We navigate the same business environment you do — the payment infrastructure, the communication norms, the customer behaviour. That context is built into everything we deploy. It cannot be purchased from a platform that has never done business in East Africa.</p>
+    </div>
+  </div>
+  <div class="why-row rev d3">
+    <div class="why-num">04</div>
+    <div class="why-content">
+      <h3>Enterprise Capability, Local Scale</h3>
+      <p>The AI capabilities EMBER delivers are the same ones large multinationals are adopting globally — intelligent lead qualification, automated outreach, predictive scoring. You now have access to the same infrastructure at a cost that makes sense for a business operating in the Nairobi market.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     CONTACT
+══════════════════════════════ -->
+<section id="contact" aria-label="Book a demo">
+  <div class="contact-l rev">
+    <span class="eyebrow">Book a Demo</span>
+    <h2>Let's <span class="hl">scale</span><br>your operation.</h2>
+    <ul class="demo-list">
+      <li>
+        <div class="step-n">1</div>
+        <p>We map your current workflow — where leads come from, how they're handled, and exactly where they fall off.</p>
+      </li>
+      <li>
+        <div class="step-n">2</div>
+        <p>We show you where AI fits — a specific implementation plan for your business, not a general pitch deck.</p>
+      </li>
+      <li>
+        <div class="step-n">3</div>
+        <p>You leave with a clear next step: a defined scope, a timeline, and a cost. No pressure. No vague proposals.</p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="form-card rev d1">
+    <div id="fbody">
+      <span class="pills-lbl">I'M IN — SELECT YOUR INDUSTRY</span>
+      <div class="pills" role="group" aria-label="Industry">
+        <button class="pill" type="button" aria-pressed="false">Cars</button>
+        <button class="pill" type="button" aria-pressed="false">Real Estate</button>
+        <button class="pill" type="button" aria-pressed="false">Travel</button>
+        <button class="pill" type="button" aria-pressed="false">Hotels</button>
+      </div>
+      <div class="form-flds">
+        <input class="fi" type="text"  placeholder="Full Name"       aria-label="Full name" required>
+        <div class="frow2">
+          <input class="fi" type="text"  placeholder="Company"         aria-label="Company">
+          <input class="fi" type="email" placeholder="Email Address"   aria-label="Email" required>
+        </div>
+        <input class="fi" type="tel"   placeholder="Phone (optional)"  aria-label="Phone">
+      </div>
+      <button class="btn full" id="demo-btn" type="button">Book My Demo <span class="arr">→</span></button>
+      <p class="form-note">No spam. We respond within 24 hours.</p>
+    </div>
+    <div class="form-success" id="fsuccess" role="status">
+      <h3>✓ Demo Booked</h3>
+      <p>We'll reach out within 24 hours to confirm your session time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-blog">
+    <span class="fb-tag">Insights</span>
+    <p class="fb-empty">Insights coming soon. <a href="#estrip">Subscribe above to be first.</a></p>
+  </div>
+  <div class="footer-btm">
+    <a href="#" class="logo" aria-label="EMBER AI Solutions">
+      <span class="logo-top">EMBER<span class="logo-slash"> /</span></span>
+    </a>
+    <ul class="fnav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Book Demo</a></li>
+    </ul>
+    <p class="fcopy">© 2025 EMBER AI Solutions Ltd. Nairobi, Kenya.</p>
+  </div>
+</footer>
+</main>
+
+<script>
+/* ═══════════════════════════════════════════
+   HEADER — scroll state
+═══════════════════════════════════════════ */
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 48);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ═══════════════════════════════════════════
+   HAMBURGER MENU
+═══════════════════════════════════════════ */
+const hbg   = document.getElementById('hbg');
+const mnav  = document.getElementById('mnav');
+const mclose= document.getElementById('mnav-close');
+
+const openMenu  = () => { mnav.classList.add('open');  hbg.classList.add('open');  hbg.setAttribute('aria-expanded','true');  document.body.style.overflow='hidden'; };
+const closeMenu = () => { mnav.classList.remove('open');hbg.classList.remove('open');hbg.setAttribute('aria-expanded','false');document.body.style.overflow=''; };
+
+hbg.addEventListener('click', openMenu);
+mclose.addEventListener('click', closeMenu);
+document.querySelectorAll('.mlink, #mnav .btn').forEach(l => l.addEventListener('click', closeMenu));
+
+/* ═══════════════════════════════════════════
+   SERVICES — DESKTOP TABS
+═══════════════════════════════════════════ */
+const tabs   = document.querySelectorAll('.tab-item');
+const panels = document.querySelectorAll('.panel');
+
+function activateTab(idx) {
+  tabs.forEach((t, i) => {
+    const on = i === idx;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+  });
+  panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => activateTab(i));
+  tab.addEventListener('keydown', e => {
+    const max = tabs.length - 1;
+    if (e.key === 'Enter' || e.key === ' ')       { e.preventDefault(); activateTab(i); }
+    if (e.key === 'ArrowDown')  { e.preventDefault(); const n = i < max ? i+1 : 0; activateTab(n); tabs[n].focus(); }
+    if (e.key === 'ArrowUp')    { e.preventDefault(); const n = i > 0 ? i-1 : max; activateTab(n); tabs[n].focus(); }
+  });
+});
+
+/* ═══════════════════════════════════════════
+   SERVICES — MOBILE ACCORDION
+═══════════════════════════════════════════ */
+document.querySelectorAll('.acc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item   = btn.closest('.acc');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc').forEach(a => {
+      a.classList.remove('open');
+      a.querySelector('.acc-btn').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+/* ═══════════════════════════════════════════
+   CONTACT — INDUSTRY PILLS
+═══════════════════════════════════════════ */
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const grp = pill.closest('.pills');
+    grp.querySelectorAll('.pill').forEach(p => {
+      p.classList.remove('sel');
+      p.setAttribute('aria-pressed', 'false');
+    });
+    pill.classList.add('sel');
+    pill.setAttribute('aria-pressed', 'true');
+  });
+});
+
+/* ═══════════════════════════════════════════
+   EMAIL FORM
+═══════════════════════════════════════════ */
+document.getElementById('eform').addEventListener('submit', e => {
+  e.preventDefault();
+  const val = document.getElementById('e-inp').value.trim();
+  if (!val || !val.includes('@')) return;
+  console.log('Email captured:', val);
+  const row = document.querySelector('.estrip-row');
+  const suc = document.getElementById('e-success');
+  row.style.cssText = 'opacity:0;transition:opacity 150ms ease';
+  setTimeout(() => {
+    row.style.display = 'none';
+    suc.style.cssText = 'display:flex;opacity:0;transition:opacity 150ms ease';
+    requestAnimationFrame(() => { suc.style.opacity = '1'; });
+  }, 150);
+});
+
+/* ═══════════════════════════════════════════
+   DEMO FORM
+═══════════════════════════════════════════ */
+document.getElementById('demo-btn').addEventListener('click', () => {
+  console.log('Demo form submitted');
+  const body = document.getElementById('fbody');
+  const suc  = document.getElementById('fsuccess');
+  body.style.cssText = 'opacity:0;transition:opacity 150ms ease';
+  setTimeout(() => {
+    body.style.display = 'none';
+    suc.style.cssText  = 'display:block;opacity:0;transition:opacity 150ms ease';
+    requestAnimationFrame(() => { suc.style.opacity = '1'; });
+  }, 150);
+});
+
+/* ═══════════════════════════════════════════
+   HERO PARALLAX
+═══════════════════════════════════════════ */
+const parallaxWrap = document.getElementById('hero-parallax');
+const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+if (prefersMotion && parallaxWrap) {
+  let raf;
+  document.addEventListener('mousemove', e => {
+    if (window.innerWidth < 768) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const dx = (e.clientX - window.innerWidth  / 2) / (window.innerWidth  / 2);
+      const dy = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+      parallaxWrap.style.transform = `translate(${dx * 8}px, ${dy * 5}px)`;
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL — IntersectionObserver
+═══════════════════════════════════════════ */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rev').forEach(el => io.observe(el));
+} else {
+  // fallback: show everything
+  document.querySelectorAll('.rev').forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
