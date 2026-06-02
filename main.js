@@ -112,32 +112,58 @@ document.getElementById('eform').addEventListener('submit', e => {
 });
 
 /* ═══════════════════════════════════════════
-   DEMO FORM SUBMISSION (With Skeleton Loader)
+  DEMO FORM SUBMISSION (Live EmailJS Integration)
 ═══════════════════════════════════════════ */
-document.getElementById('demo-form').addEventListener('submit', e => {
-  e.preventDefault(); 
+document.getElementById('demo-form').addEventListener('submit', function(e) {
+  e.preventDefault(); // Stops the page from refreshing
   
   const body = document.getElementById('fbody');
   const skel = document.getElementById('fskeleton');
   const suc  = document.getElementById('fsuccess');
 
+  // Step 1: Fade out the form
   body.style.opacity = '0';
   
   setTimeout(() => {
     body.style.display = 'none';
+    
+    // Step 2: Fade in the Skeleton Loader
     skel.style.display = 'block';
     requestAnimationFrame(() => { skel.style.opacity = '1'; });
 
-    // FAKE API DELAY
-    setTimeout(() => {
-      skel.style.opacity = '0';
-      setTimeout(() => {
-        skel.style.display = 'none';
-        suc.style.display = 'block';
-        requestAnimationFrame(() => { suc.style.opacity = '1'; });
-      }, 150); 
-    }, 2000); 
-  }, 150); 
+    // Step 3: Trigger EmailJS
+    // IMPORTANT: Replace these with your actual IDs from the EmailJS dashboard
+    emailjs.sendForm('service_drsps9u', 'template_65wk4wf', this)
+      .then(() => {
+          console.log('SUCCESS! Email sent.');
+          
+          // Step 4: Fade out the Skeleton
+          skel.style.opacity = '0';
+          
+          setTimeout(() => {
+            skel.style.display = 'none';
+            
+            // Step 5: Fade in the Success Message
+            suc.style.display = 'block';
+            requestAnimationFrame(() => { suc.style.opacity = '1'; });
+            
+          }, 150); // Wait for skeleton to fade out
+          
+      }, (error) => {
+          // If the network fails or keys are wrong, handle the error gracefully
+          console.log('FAILED...', error.text);
+          alert("We encountered a network error. Please try again or reach out to us directly via WhatsApp.");
+          
+          // Revert the UI back to the form so they can try again
+          skel.style.opacity = '0';
+          setTimeout(() => {
+            skel.style.display = 'none';
+            body.style.display = 'block';
+            requestAnimationFrame(() => { body.style.opacity = '1'; });
+          }, 150);
+      });
+      
+  }, 150); // Wait for form to initially fade out
 });
 
 /* ═══════════════════════════════════════════

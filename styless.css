@@ -28,7 +28,7 @@ img, svg { display: block; }
 button { cursor: pointer; }
 
 /* ═══════════════════════════════════════════
-   DESIGN TOKENS
+  DESIGN TOKENS
 ═══════════════════════════════════════════ */
 :root {
   --jet:          #1C1C1E; 
@@ -47,7 +47,7 @@ button { cursor: pointer; }
 }
 
 /* ═══════════════════════════════════════════
-   GLOBAL COMPONENTS
+  GLOBAL COMPONENTS
 ═══════════════════════════════════════════ */
 .eyebrow {
   font-family: var(--font-body); font-weight: 500;
@@ -293,7 +293,7 @@ EMAIL STRIP
 .e-success { display: none; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 600; font-size: 16px; color: var(--ember-light); }
 
 /* ═══════════════════════════════════════════
-   SERVICES & SMOOTH FOCUS TAB PANELS
+SERVICES & SMOOTH FOCUS TAB PANELS
 ═══════════════════════════════════════════ */
 #services { background: var(--jet); padding: 128px 48px; }
 .sec-hdr { text-align: center; margin-bottom: 72px; }
