@@ -1,474 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMBER / AI Solutions — Nairobi</title>
-<meta name="description" content="Enterprise-grade AI for car dealerships, real estate, travel agencies, and hotels. Built in Nairobi. Deployed intelligently.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-<style>
-
-/* ═══════════════════════════════════════════
-   RESET & BASE
-═══════════════════════════════════════════ */
-*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: #1C1C1E; color: #fff; font-family: 'DM Sans', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-img, svg { display: block; }
-button { cursor: pointer; }
-
-/* ═══════════════════════════════════════════
-   DESIGN TOKENS
-═══════════════════════════════════════════ */
-:root {
-  --jet:          #1C1C1E;
-  --navy:         #0F1F3D;
-  --teal:         #0D2B28;
-  --cream:        #F4F1EC;
-  --ember:        #E8571C;
-  --ember-light:  #FF7040;
-  --ember-dark:   #B83F10;
-  --w100:         #FFFFFF;
-  --w70:          rgba(255,255,255,0.70);
-  --w50:          rgba(255,255,255,0.50);
-  --w30:          rgba(255,255,255,0.30);
-  --w10:          rgba(255,255,255,0.10);
-  --w06:          rgba(255,255,255,0.06);
-  --ox:           'Oxanium', sans-serif;
-  --dm:           'DM Sans', sans-serif;
-}
-
-/* ═══════════════════════════════════════════
-   GLOBAL COMPONENTS
-═══════════════════════════════════════════ */
-.eyebrow {
-  font-family: var(--ox); font-weight: 500;
-  font-size: 11px; letter-spacing: .20em;
-  text-transform: uppercase; color: var(--ember-light);
-  display: block; margin-bottom: 16px;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 26px; background: var(--ember); color: #fff;
-  font-family: var(--ox); font-weight: 600; font-size: 15px;
-  border-radius: 100px; border: none; text-decoration: none;
-  transition: background 150ms ease; white-space: nowrap; line-height: 1;
-}
-.btn .arr { display: inline-block; transition: transform 150ms ease; }
-.btn:hover { background: var(--ember-light); }
-.btn:hover .arr { transform: translateX(4px); }
-.btn:active { background: var(--ember-dark); }
-.btn:focus-visible { outline: 2px solid var(--ember-light); outline-offset: 3px; }
-.btn.full { width: 100%; justify-content: center; }
-
-/* Focus */
-:focus-visible { outline: 2px solid var(--ember-light); outline-offset: 2px; }
-a, button { -webkit-tap-highlight-color: transparent; }
-
-/* Dividers */
-hr.rule { border: none; border-top: 1px solid var(--w10); }
-
-/* ═══════════════════════════════════════════
-   SCROLL REVEAL
-═══════════════════════════════════════════ */
-@media (prefers-reduced-motion: no-preference) {
-  .rev { opacity: 0; transform: translateY(22px); transition: opacity 540ms ease-out, transform 540ms ease-out; }
-  .rev.in { opacity: 1; transform: none; }
-  .rev.d1 { transition-delay:  80ms; }
-  .rev.d2 { transition-delay: 160ms; }
-  .rev.d3 { transition-delay: 240ms; }
-  .rev.d4 { transition-delay: 320ms; }
-}
-
-/* ═══════════════════════════════════════════
-   FLOAT ANIMATION
-═══════════════════════════════════════════ */
-@media (prefers-reduced-motion: no-preference) {
-  .floats { animation: floatY 3.5s ease-in-out infinite; }
-}
-@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
-
-/* ═══════════════════════════════════════════
-   HEADER
-═══════════════════════════════════════════ */
-#hdr {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  padding: 20px 48px;
-  display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 1px solid transparent;
-  transition: background 220ms ease, backdrop-filter 220ms ease, border-color 220ms ease;
-}
-#hdr.scrolled {
-  background: rgba(28,28,30,.94);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-color: var(--w10);
-}
-
-/* Logo */
-.logo { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
-.logo-top { font-family: var(--ox); font-weight: 800; font-size: 21px; color: #fff; letter-spacing: -.01em; }
-.logo-slash { color: var(--ember); }
-.logo-sub { font-family: var(--ox); font-weight: 500; font-size: 9.5px; letter-spacing: .18em; color: var(--w50); margin-top: 3px; }
-
-/* Nav */
-.hnav { display: flex; align-items: center; gap: 38px; list-style: none; }
-.hnav a { font-size: 15px; color: var(--w70); text-decoration: none; transition: color 150ms ease; }
-.hnav a:hover { color: #fff; }
-
-/* Hamburger */
-.hbg { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
-.hbg span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all 220ms ease; }
-.hbg.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hbg.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.hbg.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* Mobile nav overlay */
-#mnav {
-  display: none; position: fixed; inset: 0; z-index: 299;
-  background: rgba(28,28,30,.97); flex-direction: column;
-  align-items: center; justify-content: center; gap: 32px;
-}
-#mnav.open { display: flex; }
-#mnav a.mlink { font-family: var(--ox); font-weight: 700; font-size: 32px; color: #fff; text-decoration: none; }
-#mnav-close { position: absolute; top: 22px; right: 24px; background: none; border: none; color: #fff; font-size: 26px; line-height: 1; }
-
-/* ═══════════════════════════════════════════
-   HERO
-═══════════════════════════════════════════ */
-#hero {
-  min-height: 100vh;
-  background: var(--jet);
-  display: grid; grid-template-columns: 58% 42%;
-  align-items: center;
-  padding: 0 48px;
-  position: relative; overflow: hidden;
-}
-/* Ember glow behind asset */
-#hero::after {
-  content: ''; position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
-  width: 580px; height: 580px; pointer-events: none;
-  background: radial-gradient(ellipse, rgba(232,87,28,.07) 0%, transparent 65%);
-}
-
-.hero-content { padding-top: 100px; padding-bottom: 90px; position: relative; z-index: 2; }
-
-.hero-badge {
-  display: inline-flex; align-items: center;
-  border: 1px solid rgba(232,87,28,.32); border-radius: 100px;
-  padding: 5px 14px; margin-bottom: 36px;
-}
-.hero-badge .eyebrow { margin-bottom: 0; font-size: 10px; }
-
-.hero-h1 {
-  font-family: var(--ox); font-weight: 800;
-  font-size: clamp(58px, 6.2vw, 96px); line-height: .96;
-  color: #fff; margin-bottom: 28px;
-}
-.hero-h1 .hl { color: var(--ember-light); }
-
-.hero-sub {
-  font-size: 17px; line-height: 1.75; color: var(--w70);
-  max-width: 430px; margin-bottom: 48px;
-}
-
-.hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.hero-soft {
-  font-size: 14px; color: var(--w70); text-decoration: none;
-  display: inline-flex; align-items: center; gap: 6px;
-  transition: color 150ms ease;
-}
-.hero-soft:hover { color: #fff; }
-
-/* Hero asset */
-.hero-asset { display: flex; align-items: center; justify-content: flex-end; overflow: visible; padding: 100px 0 90px; }
-.hero-parallax-wrap { width: 112%; max-width: 680px; margin-right: -48px; /* bleeds off right edge */ }
-
-/* ═══════════════════════════════════════════
-   ABOUT
-═══════════════════════════════════════════ */
-#about {
-  background: var(--jet);
-  padding: 128px 48px;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 88px; align-items: center;
-}
-
-.about-vis { display: flex; flex-direction: column; gap: 22px; }
-.about-graphic {
-  width: 100%; aspect-ratio: 4/3; border-radius: 18px;
-  background: var(--teal); border: 1px solid var(--w10); overflow: hidden;
-}
-.founder-block {
-  display: flex; align-items: center; gap: 16px;
-  padding: 18px 20px; border: 1px solid var(--w10); border-radius: 14px;
-  background: rgba(255,255,255,.025);
-}
-.founder-ava {
-  width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
-  border: 2px solid rgba(232,87,28,.35); overflow: hidden; background: var(--navy);
-  display: flex; align-items: center; justify-content: center;
-}
-.founder-info h4 { font-family: var(--ox); font-weight: 600; font-size: 14.5px; margin-bottom: 2px; }
-.founder-info .ftitle { font-size: 12px; color: var(--w50); }
-.founder-info .fquote { font-size: 12.5px; color: var(--w70); font-style: italic; margin-top: 5px; line-height: 1.5; }
-
-.about-text h2 {
-  font-family: var(--ox); font-weight: 700;
-  font-size: clamp(28px, 2.8vw, 42px); line-height: 1.14;
-  margin-bottom: 24px;
-}
-.about-text p { color: var(--w70); font-size: 15.5px; margin-bottom: 16px; line-height: 1.75; }
-.about-text p:last-child { margin-bottom: 0; }
-
-/* ═══════════════════════════════════════════
-   EMAIL STRIP
-═══════════════════════════════════════════ */
-#estrip {
-  background: var(--navy);
-  padding: 64px 48px;
-  border-top: 1px solid var(--w10);
-  border-bottom: 1px solid var(--w10);
-}
-.estrip-inner {
-  display: flex; align-items: center; justify-content: space-between; gap: 48px;
-}
-.estrip-copy { font-size: 20px; line-height: 1.55; max-width: 380px; }
-.estrip-copy strong { color: var(--ember-light); font-weight: 500; }
-
-.estrip-form-wrap { display: flex; flex-direction: column; gap: 8px; }
-.estrip-row { display: flex; gap: 12px; }
-.e-inp {
-  padding: 13px 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 100px;
-  background: transparent; color: #fff; font-family: var(--dm); font-size: 15px;
-  outline: none; min-width: 260px; transition: border-color 150ms ease;
-}
-.e-inp::placeholder { color: var(--w50); }
-.e-inp:focus { border-color: var(--ember-light); }
-.e-caption { font-size: 12px; font-weight: 300; color: var(--w50); padding-left: 8px; }
-.e-success {
-  display: none; align-items: center; gap: 10px;
-  font-family: var(--ox); font-weight: 600; font-size: 16px; color: var(--ember-light);
-}
-
-/* ═══════════════════════════════════════════
-   SERVICES
-═══════════════════════════════════════════ */
-#services {
-  background: var(--jet); padding: 128px 48px;
-}
-.sec-hdr { text-align: center; margin-bottom: 72px; }
-.sec-hdr h2 { font-family: var(--ox); font-weight: 700; font-size: clamp(28px, 2.8vw, 42px); margin-top: 12px; }
-.sec-hdr p { margin-top: 14px; color: var(--w70); font-size: 16px; max-width: 500px; margin-inline: auto; line-height: 1.7; }
-
-/* Desktop tabs */
-.svc-desk { display: grid; grid-template-columns: 38% 62%; border-top: 1px solid var(--w10); }
-.tab-col { border-right: 1px solid var(--w10); }
-.tab-item {
-  padding: 26px 30px 26px 22px; border-bottom: 1px solid var(--w10);
-  cursor: pointer; position: relative; transition: background 150ms ease;
-  list-style: none;
-}
-.tab-item::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-  background: var(--ember); transform: scaleY(0); transform-origin: top;
-  transition: transform 220ms ease;
-}
-.tab-item.active::before { transform: scaleY(1); }
-.tab-lbl {
-  font-family: var(--ox); font-weight: 600; font-size: 17px; color: var(--w70);
-  opacity: .5; transition: opacity 150ms ease;
-}
-.tab-item.active .tab-lbl { opacity: 1; color: #fff; }
-.tab-sub { font-size: 12.5px; color: var(--w30); margin-top: 4px; display: none; }
-.tab-item.active .tab-sub { display: block; }
-
-/* Panels */
-.panel-col { position: relative; padding: 32px 0 32px 52px; min-height: 360px; }
-.panel {
-  position: absolute; top: 32px; left: 52px; right: 0;
-  opacity: 0; transform: translateY(8px);
-  transition: opacity 250ms ease-out, transform 250ms ease-out;
-  pointer-events: none;
-}
-.panel.active { opacity: 1; transform: none; pointer-events: auto; position: relative; top: 0; left: 0; }
-
-.panel-ico {
-  width: 50px; height: 50px; border-radius: 13px;
-  background: rgba(232,87,28,.11); border: 1px solid rgba(232,87,28,.22);
-  display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
-}
-.panel h3 { font-family: var(--ox); font-weight: 600; font-size: 22px; margin-bottom: 20px; }
-.panel-feats { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
-.panel-feats li { display: flex; gap: 12px; font-size: 15px; color: var(--w70); align-items: flex-start; line-height: 1.6; }
-.panel-feats li::before { content: ''; width: 6px; height: 6px; background: var(--ember); border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
-.panel-outcome { font-style: italic; color: var(--w50); font-size: 14px; line-height: 1.65; border-left: 2px solid rgba(232,87,28,.3); padding-left: 14px; }
-
-/* Mobile accordion */
-.svc-mob { display: none; }
-.acc { border-bottom: 1px solid var(--w10); }
-.acc:first-child { border-top: 1px solid var(--w10); }
-.acc-btn {
-  width: 100%; background: none; border: none; color: #fff;
-  font-family: var(--ox); font-weight: 600; font-size: 17px;
-  padding: 22px 0; display: flex; justify-content: space-between; align-items: center;
-  text-align: left;
-}
-.acc-chev { transition: transform 260ms ease-out; flex-shrink: 0; }
-.acc.open .acc-chev { transform: rotate(180deg); }
-.acc-body { max-height: 0; overflow: hidden; transition: max-height 360ms ease-out; }
-.acc.open .acc-body { max-height: 700px; }
-.acc-inner { padding-bottom: 24px; }
-.acc-inner ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
-.acc-inner ul li { display: flex; gap: 10px; font-size: 14.5px; color: var(--w70); line-height: 1.6; }
-.acc-inner ul li::before { content: ''; width: 5px; height: 5px; background: var(--ember); border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
-.acc-inner .outcome { font-style: italic; color: var(--w50); font-size: 13.5px; }
-
-/* ═══════════════════════════════════════════
-   WHY CHOOSE US
-═══════════════════════════════════════════ */
-#why { background: var(--teal); padding: 128px 48px; }
-.why-hdr { margin-bottom: 72px; }
-.why-hdr h2 { font-family: var(--ox); font-weight: 700; font-size: clamp(28px, 2.8vw, 42px); margin-top: 12px; }
-
-.why-row {
-  display: grid; grid-template-columns: 76px 1fr;
-  gap: 48px; align-items: start;
-  padding: 48px 0; border-top: 1px solid var(--w10);
-}
-.why-row:last-child { border-bottom: 1px solid var(--w10); }
-.why-num { font-family: var(--ox); font-weight: 800; font-size: 58px; color: var(--ember); line-height: 1; }
-.why-content h3 { font-family: var(--ox); font-weight: 700; font-size: 22px; margin-bottom: 12px; }
-.why-content p { font-size: 15px; color: var(--w70); line-height: 1.78; max-width: 580px; }
-
-/* ═══════════════════════════════════════════
-   CONTACT
-═══════════════════════════════════════════ */
-#contact {
-  background: var(--jet); padding: 128px 48px;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: start;
-}
-
-.contact-l h2 {
-  font-family: var(--ox); font-weight: 700;
-  font-size: clamp(32px, 3.1vw, 50px); line-height: 1.1; margin-bottom: 36px;
-}
-.contact-l h2 .hl { color: var(--ember-light); }
-
-.demo-list { list-style: none; display: flex; flex-direction: column; gap: 22px; }
-.demo-list li { display: flex; gap: 16px; align-items: flex-start; }
-.step-n {
-  width: 28px; height: 28px; flex-shrink: 0;
-  background: rgba(232,87,28,.12); border-radius: 50%;
-  font-family: var(--ox); font-weight: 600; font-size: 12px; color: var(--ember-light);
-  display: flex; align-items: center; justify-content: center; margin-top: 2px;
-}
-.demo-list li p { font-size: 15px; color: var(--w70); line-height: 1.68; }
-
-/* Form card */
-.form-card { background: var(--navy); border: 1px solid var(--w10); border-radius: 16px; padding: 38px; }
-
-.pills-lbl { font-family: var(--ox); font-weight: 500; font-size: 11px; letter-spacing: .1em; color: var(--w50); display: block; margin-bottom: 12px; }
-.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-.pill {
-  padding: 8px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 100px;
-  background: transparent; color: var(--w50);
-  font-family: var(--ox); font-weight: 500; font-size: 13px;
-  transition: all 150ms ease;
-}
-.pill:hover { border-color: rgba(255,255,255,.35); color: var(--w70); }
-.pill.sel { background: var(--ember); border-color: var(--ember); color: #fff; }
-
-.form-flds { display: flex; flex-direction: column; gap: 13px; margin-bottom: 22px; }
-.frow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-.fi {
-  width: 100%; padding: 13px 17px;
-  background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: 10px;
-  color: #fff; font-family: var(--dm); font-size: 15px; outline: none;
-  transition: border-color 150ms ease;
-}
-.fi::placeholder { color: var(--w50); }
-.fi:focus { border-color: var(--ember-light); }
-
-.form-note { text-align: center; font-size: 12px; font-weight: 300; color: var(--w30); margin-top: 13px; }
-.form-success { display: none; text-align: center; padding: 28px 0; }
-.form-success h3 { font-family: var(--ox); font-weight: 700; font-size: 22px; color: var(--ember-light); margin-bottom: 10px; }
-.form-success p { color: var(--w70); font-size: 14px; }
-
-/* ═══════════════════════════════════════════
-   FOOTER
-═══════════════════════════════════════════ */
-#footer {
-  background: var(--navy); padding: 56px 48px 36px;
-  border-top: 1px solid var(--w10);
-}
-.footer-blog { padding-bottom: 40px; border-bottom: 1px solid var(--w10); }
-.fb-tag { font-family: var(--ox); font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--w30); margin-bottom: 18px; display: block; }
-.fb-empty { font-size: 15px; color: var(--w70); }
-.fb-empty a { color: var(--ember-light); text-decoration: none; }
-.fb-empty a:hover { text-decoration: underline; }
-
-.footer-btm { padding-top: 30px; display: flex; align-items: center; justify-content: space-between; }
-.fnav { display: flex; gap: 30px; list-style: none; }
-.fnav a { font-size: 14px; color: var(--w50); text-decoration: none; transition: color 150ms ease; }
-.fnav a:hover { color: #fff; }
-.fcopy { font-size: 12px; font-weight: 300; color: var(--w30); }
-
-/* ═══════════════════════════════════════════
-   RESPONSIVE — TABLET
-═══════════════════════════════════════════ */
-@media (max-width: 1024px) {
-  #hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 60px; }
-  .hero-content { padding-top: 120px; padding-bottom: 0; }
-  .hero-asset { justify-content: center; padding: 40px 0 60px; }
-  .hero-parallax-wrap { width: 88%; margin-right: 0; }
-
-  #about { grid-template-columns: 1fr; gap: 52px; padding: 88px 48px; }
-  #contact { grid-template-columns: 1fr; gap: 56px; padding: 88px 48px; }
-}
-
-/* ═══════════════════════════════════════════
-   RESPONSIVE — MOBILE
-═══════════════════════════════════════════ */
-@media (max-width: 768px) {
-  #hdr { padding: 18px 24px; }
-  .hnav, #hdr > .btn { display: none; }
-  .hbg { display: flex; }
-
-  #hero, #about, #estrip, #services, #why, #contact { padding-left: 24px; padding-right: 24px; }
-  #footer { padding: 48px 24px 32px; }
-
-  .hero-h1 { font-size: clamp(44px, 11.5vw, 62px); }
-  .hero-parallax-wrap { width: 100%; }
-
-  .estrip-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
-  .estrip-row { flex-direction: column; gap: 12px; }
-  .e-inp { min-width: unset; width: 100%; border-radius: 12px; }
-
-  .svc-desk { display: none; }
-  .svc-mob { display: block; }
-
-  .why-row { grid-template-columns: 1fr; gap: 10px; padding: 36px 0; }
-  .why-num { font-size: 46px; }
-
-  .frow2 { grid-template-columns: 1fr; }
-  .footer-btm { flex-direction: column; gap: 22px; align-items: flex-start; }
-  .fnav { flex-wrap: wrap; gap: 18px; }
-
-  #about { padding: 80px 24px; }
-  #contact { padding: 80px 24px; }
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMBER / AI Solutions — Nairobi</title>
+  <meta name="description" content="Enterprise-grade AI for car dealerships, real estate, travel agencies, and hotels. Built in Nairobi. Deployed intelligently.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styless.css">
+  <script src="main.js" defer></script>
+  
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      // Initialize EmailJS securely with your Public Key
+      emailjs.init({
+        publicKey: "LklQU6LR53_EJbiRd", 
+      });
+    })();
+  </script>
+</head>
 </head>
 <body>
 
 <!-- ══════════════════════════════
-     HEADER
+    HEADER
 ══════════════════════════════ -->
 <header id="hdr">
   <a href="#" class="logo" aria-label="EMBER AI Solutions">
@@ -656,8 +213,51 @@ hr.rule { border: none; border-top: 1px solid var(--w10); }
   </div>
 </section>
 
+<!-- SUPPORTED INTEGRATIONS -->
+<section id="integrations" aria-label="Supported Integrations">
+  <div class="integration-inner">
+    <p class="int-label">SEAMLESS INTEGRATION WITH YOUR EXISTING WORKFLOW</p>
+    
+    <div class="marquee-container">
+      <div class="marquee-track">
+        
+        <div class="int-logos">
+          <span>WhatsApp API</span>
+          <span class="dot">•</span>
+          <span>Salesforce</span>
+          <span class="dot">•</span>
+          <span>HubSpot</span>
+          <span class="dot">•</span>
+          <span>Calendly</span>
+          <span class="dot">•</span>
+          <span>Facebook Messenger</span>
+          <span class="dot">•</span>
+          <span>Google Calendar</span>
+          <span class="dot">•</span>
+        </div>
+
+        <div class="int-logos">
+          <span>WhatsApp API</span>
+          <span class="dot">•</span>
+          <span>Salesforce</span>
+          <span class="dot">•</span>
+          <span>HubSpot</span>
+          <span class="dot">•</span>
+          <span>Calendly</span>
+          <span class="dot">•</span>
+          <span>Facebook Messenger</span>
+          <span class="dot">•</span>
+          <span>Google Calendar</span>
+          <span class="dot">•</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════════════════
-     ABOUT
+  ABOUT
 ══════════════════════════════ -->
 <section id="about" aria-label="About Ember AI">
   <div class="about-vis rev">
@@ -776,7 +376,7 @@ hr.rule { border: none; border-top: 1px solid var(--w10); }
         </svg>
       </div>
       <div class="founder-info">
-        <h4>Brian Omondi</h4>
+        <h4>Bradley Tanga</h4>
         <div class="ftitle">Founder &amp; CEO, EMBER AI Solutions</div>
         <div class="fquote">"Building AI infrastructure for East African business, from Nairobi."</div>
       </div>
@@ -1017,9 +617,12 @@ hr.rule { border: none; border-top: 1px solid var(--w10); }
 </section>
 
 <!-- ══════════════════════════════
-     CONTACT
+  CONTACT
 ══════════════════════════════ -->
 <section id="contact" aria-label="Book a demo">
+  
+  <div class="ambient-glow"></div>
+  
   <div class="contact-l rev">
     <span class="eyebrow">Book a Demo</span>
     <h2>Let's <span class="hl">scale</span><br>your operation.</h2>
@@ -1040,34 +643,62 @@ hr.rule { border: none; border-top: 1px solid var(--w10); }
   </div>
 
   <div class="form-card rev d1">
-    <div id="fbody">
-      <span class="pills-lbl">I'M IN — SELECT YOUR INDUSTRY</span>
-      <div class="pills" role="group" aria-label="Industry">
-        <button class="pill" type="button" aria-pressed="false">Cars</button>
-        <button class="pill" type="button" aria-pressed="false">Real Estate</button>
-        <button class="pill" type="button" aria-pressed="false">Travel</button>
-        <button class="pill" type="button" aria-pressed="false">Hotels</button>
-      </div>
-      <div class="form-flds">
-        <input class="fi" type="text"  placeholder="Full Name"       aria-label="Full name" required>
-        <div class="frow2">
-          <input class="fi" type="text"  placeholder="Company"         aria-label="Company">
-          <input class="fi" type="email" placeholder="Email Address"   aria-label="Email" required>
+    
+    <!-- 1. The Form Data -->
+    <form id="demo-form" novalidate>
+      <div id="fbody">
+        <span class="pills-lbl">I'M IN — SELECT YOUR INDUSTRY</span>
+        <div class="pills" role="group" aria-label="Industry">
+          <button class="pill sel" type="button" aria-pressed="true">Cars</button>
+          <button class="pill" type="button" aria-pressed="false">Real Estate</button>
+          <button class="pill" type="button" aria-pressed="false">Travel</button>
+          <button class="pill" type="button" aria-pressed="false">Hotels</button>
         </div>
-        <input class="fi" type="tel"   placeholder="Phone (optional)"  aria-label="Phone">
+        
+        <div class="form-flds">
+          <input class="fi" type="text" name="name" placeholder="Full Name" aria-label="Full name" required>
+          <div class="frow2">
+            <input class="fi" type="text" name="company" placeholder="Dealership Name" aria-label="Company">
+            <input class="fi" type="email" name="email" placeholder="Email Address" aria-label="Email" required>
+          </div>
+          <input class="fi" type="tel" name="phone" placeholder="Phone (optional)" aria-label="Phone">
+        </div>
+        
+        <button class="btn full" id="demo-btn" type="submit">Book My Demo <span class="arr">→</span></button>
+        <p class="form-note">No spam. We respond within 24 hours.</p>
       </div>
-      <button class="btn full" id="demo-btn" type="button">Book My Demo <span class="arr">→</span></button>
-      <p class="form-note">No spam. We respond within 24 hours.</p>
+    </form>
+  
+    <!-- 2. The Skeleton Loader Overlay -->
+    <div id="fskeleton" style="display: none; opacity: 0; transition: opacity 150ms ease;">
+      <div class="skel-pulse">
+        <div class="skel-line" style="width: 40%; height: 12px; margin-bottom: 16px;"></div>
+        <div class="skel-row" style="margin-bottom: 24px;">
+          <div class="skel-box" style="width: 80px;"></div>
+          <div class="skel-box" style="width: 100px;"></div>
+          <div class="skel-box" style="width: 70px;"></div>
+        </div>
+        <div class="skel-box f-input"></div>
+        <div class="skel-grid">
+          <div class="skel-box f-input"></div>
+          <div class="skel-box f-input"></div>
+        </div>
+        <div class="skel-box f-input"></div>
+        <div class="skel-btn"></div>
+      </div>
     </div>
-    <div class="form-success" id="fsuccess" role="status">
+  
+    <!-- 3. The Success Message -->
+    <div class="form-success" id="fsuccess" role="status" style="display: none; opacity: 0; transition: opacity 150ms ease;">
       <h3>✓ Demo Booked</h3>
       <p>We'll reach out within 24 hours to confirm your session time.</p>
     </div>
+  
   </div>
 </section>
 
 <!-- ══════════════════════════════
-     FOOTER
+    FOOTER
 ══════════════════════════════ -->
 <footer id="footer">
   <div class="footer-blog">
@@ -1089,157 +720,19 @@ hr.rule { border: none; border-top: 1px solid var(--w10); }
 </footer>
 </main>
 
-<script>
-/* ═══════════════════════════════════════════
-   HEADER — scroll state
-═══════════════════════════════════════════ */
-const hdr = document.getElementById('hdr');
-const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 48);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-/* ═══════════════════════════════════════════
-   HAMBURGER MENU
-═══════════════════════════════════════════ */
-const hbg   = document.getElementById('hbg');
-const mnav  = document.getElementById('mnav');
-const mclose= document.getElementById('mnav-close');
-
-const openMenu  = () => { mnav.classList.add('open');  hbg.classList.add('open');  hbg.setAttribute('aria-expanded','true');  document.body.style.overflow='hidden'; };
-const closeMenu = () => { mnav.classList.remove('open');hbg.classList.remove('open');hbg.setAttribute('aria-expanded','false');document.body.style.overflow=''; };
-
-hbg.addEventListener('click', openMenu);
-mclose.addEventListener('click', closeMenu);
-document.querySelectorAll('.mlink, #mnav .btn').forEach(l => l.addEventListener('click', closeMenu));
-
-/* ═══════════════════════════════════════════
-   SERVICES — DESKTOP TABS
-═══════════════════════════════════════════ */
-const tabs   = document.querySelectorAll('.tab-item');
-const panels = document.querySelectorAll('.panel');
-
-function activateTab(idx) {
-  tabs.forEach((t, i) => {
-    const on = i === idx;
-    t.classList.toggle('active', on);
-    t.setAttribute('aria-selected', on ? 'true' : 'false');
-    t.tabIndex = on ? 0 : -1;
-  });
-  panels.forEach((p, i) => p.classList.toggle('active', i === idx));
-}
-
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => activateTab(i));
-  tab.addEventListener('keydown', e => {
-    const max = tabs.length - 1;
-    if (e.key === 'Enter' || e.key === ' ')       { e.preventDefault(); activateTab(i); }
-    if (e.key === 'ArrowDown')  { e.preventDefault(); const n = i < max ? i+1 : 0; activateTab(n); tabs[n].focus(); }
-    if (e.key === 'ArrowUp')    { e.preventDefault(); const n = i > 0 ? i-1 : max; activateTab(n); tabs[n].focus(); }
-  });
-});
-
-/* ═══════════════════════════════════════════
-   SERVICES — MOBILE ACCORDION
-═══════════════════════════════════════════ */
-document.querySelectorAll('.acc-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item   = btn.closest('.acc');
-    const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.acc').forEach(a => {
-      a.classList.remove('open');
-      a.querySelector('.acc-btn').setAttribute('aria-expanded', 'false');
-    });
-    if (!isOpen) {
-      item.classList.add('open');
-      btn.setAttribute('aria-expanded', 'true');
-    }
-  });
-});
-
-/* ═══════════════════════════════════════════
-   CONTACT — INDUSTRY PILLS
-═══════════════════════════════════════════ */
-document.querySelectorAll('.pill').forEach(pill => {
-  pill.addEventListener('click', () => {
-    const grp = pill.closest('.pills');
-    grp.querySelectorAll('.pill').forEach(p => {
-      p.classList.remove('sel');
-      p.setAttribute('aria-pressed', 'false');
-    });
-    pill.classList.add('sel');
-    pill.setAttribute('aria-pressed', 'true');
-  });
-});
-
-/* ═══════════════════════════════════════════
-   EMAIL FORM
-═══════════════════════════════════════════ */
-document.getElementById('eform').addEventListener('submit', e => {
-  e.preventDefault();
-  const val = document.getElementById('e-inp').value.trim();
-  if (!val || !val.includes('@')) return;
-  console.log('Email captured:', val);
-  const row = document.querySelector('.estrip-row');
-  const suc = document.getElementById('e-success');
-  row.style.cssText = 'opacity:0;transition:opacity 150ms ease';
-  setTimeout(() => {
-    row.style.display = 'none';
-    suc.style.cssText = 'display:flex;opacity:0;transition:opacity 150ms ease';
-    requestAnimationFrame(() => { suc.style.opacity = '1'; });
-  }, 150);
-});
-
-/* ═══════════════════════════════════════════
-   DEMO FORM
-═══════════════════════════════════════════ */
-document.getElementById('demo-btn').addEventListener('click', () => {
-  console.log('Demo form submitted');
-  const body = document.getElementById('fbody');
-  const suc  = document.getElementById('fsuccess');
-  body.style.cssText = 'opacity:0;transition:opacity 150ms ease';
-  setTimeout(() => {
-    body.style.display = 'none';
-    suc.style.cssText  = 'display:block;opacity:0;transition:opacity 150ms ease';
-    requestAnimationFrame(() => { suc.style.opacity = '1'; });
-  }, 150);
-});
-
-/* ═══════════════════════════════════════════
-   HERO PARALLAX
-═══════════════════════════════════════════ */
-const parallaxWrap = document.getElementById('hero-parallax');
-const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-
-if (prefersMotion && parallaxWrap) {
-  let raf;
-  document.addEventListener('mousemove', e => {
-    if (window.innerWidth < 768) return;
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const dx = (e.clientX - window.innerWidth  / 2) / (window.innerWidth  / 2);
-      const dy = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
-      parallaxWrap.style.transform = `translate(${dx * 8}px, ${dy * 5}px)`;
-    });
-  });
-}
-
-/* ═══════════════════════════════════════════
-   SCROLL REVEAL — IntersectionObserver
-═══════════════════════════════════════════ */
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.rev').forEach(el => io.observe(el));
-} else {
-  // fallback: show everything
-  document.querySelectorAll('.rev').forEach(el => el.classList.add('in'));
-}
-</script>
 </body>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/254700000000?text=Hi%20EMBER,%20I'm%20interested%20in%20an%20AI%20demo%20for%20my%20business." 
+  class="wa-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.88-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+  </svg>
+  <span class="wa-tooltip">Chat with us</span>
+</a>
+
 </html>
